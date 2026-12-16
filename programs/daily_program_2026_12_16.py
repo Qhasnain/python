@@ -1,12 +1,15 @@
 # Automatically generated daily program
-# Date: 2026-12-16 07:24:09
+# Date: 2026-12-16 22:41:55
 
-def fibonacci(n):
-    sequence = [0, 1]
-    while len(sequence) < n:
-        sequence.append(sequence[-1] + sequence[-2])
-    return sequence
+def count_words(text):
+    words = text.lower().split()
+    counts = {}
+    for word in words:
+        counts[word] = counts.get(word, 0) + 1
+    return counts
 
 if __name__ == "__main__":
-    print("Fibonacci Sequence (first 10 numbers):")
-    print(fibonacci(10))
+    sample_text = "hello world hello python python is great"
+    print("Word Counts:")
+    for word, count in count_words(sample_text).items():
+        print(f"{word}: {count}")
