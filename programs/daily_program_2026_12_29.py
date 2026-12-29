@@ -1,11 +1,13 @@
 # Automatically generated daily program
-# Date: 2026-12-29 00:14:34
+# Date: 2026-12-29 21:52:05
 
-def is_palindrome(text):
-    text = str(text).lower().replace(" ", "")
-    return text == text[::-1]
+import random
+import string
+
+def generate_password(length=12):
+    characters = string.ascii_letters + string.digits + string.punctuation
+    return ''.join(random.choice(characters) for _ in range(length))
 
 if __name__ == "__main__":
-    words = ["radar", "hello", "A man a plan a canal Panama", "python"]
-    for word in words:
-        print(f"'{word}' is palindrome? {is_palindrome(word)}")
+    print("Generated Password:")
+    print(generate_password())
